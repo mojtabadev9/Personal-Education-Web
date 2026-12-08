@@ -122,25 +122,11 @@
           </span>
         </p>
 
-        <!-- چیدمان افقی دو قسمتی -->
+        <!-- چیدمان افقی دو قسمتی: راست به چپ → اول نوشته، بعد تصویر -->
         <div class="grid grid-cols-1 lg:grid-cols-2 items-center gap-12 lg:gap-16">
 
-          <!-- سمت لوگو (در موبایل اول) -->
-          <div class="order-1 lg:order-1 flex justify-center">
-            <div class="group relative flex flex-col items-center text-center">
-              <!-- هاله تزئینی پشت لوگو -->
-              <div aria-hidden="true" class="absolute inset-0 -z-10 translate-y-6 rounded-[3rem] bg-gradient-to-br from-primary/25 to-indigo-300/25 blur-2xl scale-90"></div>
-
-              <img src="./assets/logo-mark.svg" alt="لوگوی آکادمی کد"
-                class="w-40 h-40 sm:w-48 sm:h-48 lg:w-56 lg:h-56 rounded-[2rem] shadow-[0_24px_60px_-18px_rgba(79,70,229,0.55)] ring-1 ring-indigo-900/10 transition-transform duration-500 ease-smooth group-hover:-rotate-3 group-hover:scale-[1.03]" />
-
-              <!-- تگ‌لاین برند زیر نشان (نام سایت در ستون متن به‌عنوان تیتر اصلی می‌آید) -->
-              <p class="mt-6 sm:mt-7 text-[0.68rem] sm:text-xs font-medium tracking-[0.3em] text-slate-400">LEARN&nbsp;·&nbsp;BUILD&nbsp;·&nbsp;SHIP</p>
-            </div>
-          </div>
-
-          <!-- سمت متن (در موبایل دوم) -->
-          <div class="order-2 lg:order-2 text-center lg:text-right">
+          <!-- سمت متن (در موبایل دوم، در دسکتاپ سمت راست) -->
+          <div class="order-2 lg:order-1 text-center lg:text-right">
             <h1 id="hero-title" class="text-3xl sm:text-4xl lg:text-[2.9rem] font-bold leading-[1.35] tracking-tight text-slate-900">
               آکادمی کد
             </h1>
@@ -184,6 +170,20 @@
               </li>
             </ul>
           </div>
+          <!-- سمت لوگو (در موبایل اول، در دسکتاپ سمت چپ) -->
+          <div class="order-1 lg:order-2 flex justify-center">
+            <div class="group relative flex flex-col items-center text-center">
+              <!-- هاله تزئینی پشت لوگو -->
+              <div aria-hidden="true" class="absolute inset-0 -z-10 translate-y-6 rounded-[3rem] bg-gradient-to-br from-primary/25 to-indigo-300/25 blur-2xl scale-90"></div>
+
+              <img src="./assets/logo-mark.svg" alt="لوگوی آکادمی کد"
+                class="w-40 h-40 sm:w-48 sm:h-48 lg:w-56 lg:h-56 rounded-[2rem] shadow-[0_24px_60px_-18px_rgba(79,70,229,0.55)] ring-1 ring-indigo-900/10 transition-transform duration-500 ease-smooth group-hover:-rotate-3 group-hover:scale-[1.03]" />
+
+              <!-- تگ‌لاین برند زیر نشان (نام سایت در ستون متن به‌عنوان تیتر اصلی می‌آید) -->
+              <p class="mt-6 sm:mt-7 text-[0.68rem] sm:text-xs font-medium tracking-[0.3em] text-slate-400">LEARN&nbsp;·&nbsp;BUILD&nbsp;·&nbsp;SHIP</p>
+            </div>
+          </div>
+
         </div>
       </div>
     </section>
