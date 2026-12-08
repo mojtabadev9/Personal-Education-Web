@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>هوش مصنوعی از پایه تا کاربرد | آکادمی کد</title>
+  <meta name="description" content="دوره هوش مصنوعی از پایه تا کاربرد؛ یادگیری پروژه‌محور مبانی، یادگیری ماشین و کاربردهای واقعی هوش مصنوعی در آکادمی کد." />
+  <link rel="icon" type="image/svg+xml" href="./assets/logo-mark.svg" />
+  <link rel="stylesheet" href="./src/output.css" />
+</head>
+
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen">
+
+  <!-- ================= نوبار ================= -->
+  <header class="sticky top-0 z-50 bg-white/85 backdrop-blur-md border-b border-slate-200/70 shadow-soft">
+    <div class="max-w-7xl mx-auto px-5 h-[72px] flex items-center justify-between gap-6 relative">
+
+      <!-- لوگو -->
+      <a href="./index.html" aria-label="آکادمی کد" class="group flex items-center gap-2.5 no-underline whitespace-nowrap">
+        <span class="shrink-0 w-10 h-10 rounded-[13px] shadow-[0_6px_16px_-4px_rgba(79,70,229,0.55)] ring-1 ring-indigo-900/10 transition-transform duration-300 ease-smooth group-hover:-rotate-6 group-hover:scale-105">
+          <img src="./assets/logo-mark.svg" alt="" class="w-full h-full rounded-[13px]" width="40" height="40" />
+        </span>
+        <span class="flex flex-col leading-none">
+          <span class="text-[1.05rem] font-bold tracking-tight text-slate-800">آکادمی <span class="bg-gradient-to-l from-indigo-400 to-primary bg-clip-text text-transparent">کد</span></span>
+        </span>
+      </a>
+
+      <!-- چک‌باکس مخفی برای منوی موبایل -->
+      <input type="checkbox" id="nav-toggle" class="peer sr-only" />
+
+      <!-- دکمه همبرگری -->
+      <label for="nav-toggle"
+        class="md:hidden flex flex-col justify-center gap-[5px] w-[42px] h-[42px] p-2.5 rounded-xl bg-white border border-slate-300/50 cursor-pointer transition-colors duration-300
+               peer-checked:[&>span:nth-child(1)]:translate-y-[7.5px] peer-checked:[&>span:nth-child(1)]:rotate-45
+               peer-checked:[&>span:nth-child(2)]:opacity-0
+               peer-checked:[&>span:nth-child(3)]:-translate-y-[7.5px] peer-checked:[&>span:nth-child(3)]:-rotate-45">
+        <span class="block h-[2.5px] rounded bg-slate-800 transition-transform duration-300 ease-smooth"></span>
+        <span class="block h-[2.5px] rounded bg-slate-800 transition-opacity duration-300 ease-smooth"></span>
+        <span class="block h-[2.5px] rounded bg-slate-800 transition-transform duration-300 ease-smooth"></span>
+      </label>
+
+      <!-- منوی اصلی -->
+      <nav
+        class="absolute md:static top-[72px] inset-x-0 md:inset-auto
+               bg-white/98 backdrop-blur-md md:bg-transparent md:backdrop-blur-none
+               border-b md:border-none border-slate-200/70 shadow-lift md:shadow-none
+               max-h-0 md:max-h-none overflow-hidden md:overflow-visible opacity-0 md:opacity-100
+               peer-checked:max-h-[600px] peer-checked:opacity-100
+               transition-all duration-300 ease-smooth
+               md:flex-1">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 md:gap-6 p-5 md:p-0">
+          <ul class="flex flex-col md:flex-row md:items-center gap-1 list-none w-full md:w-auto">
+            <li><a href="./index.html" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-full text-slate-600 font-medium text-sm whitespace-nowrap transition-colors duration-300 hover:text-primary hover:bg-primary/5">خانه</a></li>
+
+            <!-- دوره‌ها با زیرمنو -->
+            <li class="relative group">
+              <a href="./ai-course.html" aria-current="page" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-full text-primary font-semibold text-sm whitespace-nowrap bg-primary/5">
+                دوره‌ها
+                <svg class="w-3.5 h-3.5 transition-transform duration-300 ease-smooth group-hover:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
+              </a>
+
+              <ul class="static w-full pl-4 mt-1
+                         md:absolute md:top-full md:right-0 md:mt-2.5 md:min-w-[220px] md:p-2
+                         md:bg-white md:rounded-xl md:shadow-lift md:border md:border-slate-200/60
+                         md:opacity-0 md:invisible md:-translate-y-2
+                         md:transition-all md:duration-300 md:ease-smooth
+                         md:group-hover:opacity-100 md:group-hover:visible md:group-hover:translate-y-0
+                         list-none space-y-0.5">
+                <li><a href="#" class="block px-3.5 py-2.5 rounded-lg text-slate-600 text-sm transition-colors duration-300 hover:bg-primary/5 hover:text-primary">برنامه‌نویسی وب</a></li>
+                <li><a href="./ai-course.html" class="block px-3.5 py-2.5 rounded-lg text-primary font-semibold text-sm bg-primary/5 transition-colors duration-300 hover:bg-primary/10">هوش مصنوعی و داده</a></li>
+                <li><a href="#" class="block px-3.5 py-2.5 rounded-lg text-slate-600 text-sm transition-colors duration-300 hover:bg-primary/5 hover:text-primary">طراحی UI / UX</a></li>
+                <li><a href="#" class="block px-3.5 py-2.5 rounded-lg text-slate-600 text-sm transition-colors duration-300 hover:bg-primary/5 hover:text-primary">امنیت شبکه</a></li>
+              </ul>
+            </li>
+
+            <li><a href="./index.html#courses" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-full text-slate-600 font-medium text-sm whitespace-nowrap transition-colors duration-300 hover:text-primary hover:bg-primary/5">مسیرهای یادگیری</a></li>
+            <li><a href="#" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-full text-slate-600 font-medium text-sm whitespace-nowrap transition-colors duration-300 hover:text-primary hover:bg-primary/5">بلاگ</a></li>
+            <li><a href="#" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-full text-slate-600 font-medium text-sm whitespace-nowrap transition-colors duration-300 hover:text-primary hover:bg-primary/5">درباره ما</a></li>
+          </ul>
+
+          <div class="hidden md:flex flex-col md:flex-row items-stretch md:items-center gap-2.5 mt-2 md:mt-0">
+            <a id="nav-login" href="./auth.html#login" class="inline-flex items-center justify-center px-4.5 py-2.5 rounded-full font-semibold text-sm text-slate-600 bg-transparent transition-colors duration-300 hover:text-primary hover:bg-primary/5">ورود</a>
+            <a id="nav-signup" href="./auth.html#signup" class="inline-flex items-center justify-center px-4.5 py-2.5 rounded-full font-semibold text-sm text-white bg-linear-to-br from-primary to-indigo-500 shadow-[0_4px_14px_rgba(79,70,229,0.25)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_8px_20px_rgba(79,70,229,0.35)] hover:from-primary-dark hover:to-primary">ثبت‌نام رایگان</a>
+          </div>
+
+          <!-- در موبایل: ورود با متن، ثبت‌نام با دکمهٔ کوچک همیشه در دید -->
+          <div class="flex md:hidden items-center gap-2 pb-1">
+            <a href="./auth.html#login" class="inline-flex items-center justify-center px-3 py-2 rounded-full text-sm font-semibold text-slate-600 transition-colors duration-300 hover:text-primary">ورود</a>
+            <a href="./auth.html#signup" class="inline-flex items-center justify-center px-4 py-2 rounded-full text-sm font-bold text-white bg-linear-to-br from-primary to-indigo-500">ثبت‌نام رایگان</a>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ================= محتوای دوره ================= -->
+  <main class="max-w-7xl mx-auto px-5">
+
+    <!-- ۱) مسیر راهنما -->
+    <nav aria-label="مسیر صفحه" class="pt-5 pb-4">
+      <ol class="flex flex-wrap items-center gap-1.5 list-none text-[0.78rem] text-slate-400">
+        <li>
+          <a href="./index.html" class="inline-flex items-center gap-1 rounded-md px-1.5 py-1 transition-colors duration-300 hover:text-primary hover:bg-primary/5">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m3 10.5 9-7 9 7V20a1.5 1.5 0 0 1-1.5 1.5h-4.5V14h-6v7.5H4.5A1.5 1.5 0 0 1 3 20Z" />
+            </svg>
+            خانه
+          </a>
+        </li>
+        <li aria-hidden="true" class="text-slate-300">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m14 6-6 6 6 6" /></svg>
+        </li>
+        <li><a href="./index.html#courses" class="rounded-md px-1.5 py-1 transition-colors duration-300 hover:text-primary hover:bg-primary/5">دوره‌ها</a></li>
+        <li aria-hidden="true" class="text-slate-300">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m14 6-6 6 6 6" /></svg>
+        </li>
+        <li><span aria-current="page" class="font-semibold text-slate-600">هوش مصنوعی</span></li>
+      </ol>
+    </nav>
+
+    <!-- ۲) پوستر دوره -->
+    <figure class="relative overflow-hidden rounded-2xl sm:rounded-3xl shadow-lift ring-1 ring-indigo-900/10">
+      <img src="./assets/ai-course-poster.jpg" alt="پوستر دوره هوش مصنوعی؛ شبکهٔ عصبی نورانی بنفش روی پس‌زمینهٔ تیره"
+        class="w-full h-[230px] sm:h-[320px] lg:h-[400px] object-cover" />
+
+      <!-- لایهٔ خوانایی متن روی پوستر -->
+      <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-l from-slate-950/85 via-slate-950/55 to-slate-950/15"></div>
+
+      <figcaption class="absolute inset-0 flex flex-col justify-end p-5 sm:p-8 lg:p-10">
+        <span class="inline-flex w-fit items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-[0.7rem] sm:text-xs font-semibold text-indigo-100 backdrop-blur-sm ring-1 ring-white/20">
+          <span aria-hidden="true" class="w-1.5 h-1.5 rounded-full bg-indigo-300"></span>
+          دورهٔ هوش مصنوعی
+        </span>
+
+        <h1 class="mt-3 text-2xl sm:text-3xl lg:text-[2.6rem] font-bold leading-tight text-white drop-shadow-[0_2px_12px_rgba(15,23,42,0.45)]">
+          هوش مصنوعی از پایه تا کاربرد
+        </h1>
+        <p class="mt-2 max-w-2xl text-[0.8rem] sm:text-sm lg:text-base leading-6 sm:leading-7 text-indigo-100/90">
+          از مفاهیم پایه تا ساخت پروژه‌های واقعی با هوش مصنوعی — بدون نیاز به پیش‌زمینهٔ ریاضی سنگین
+        </p>
+      </figcaption>
+    </figure>
+
+    <!-- ۳) معرفی دوره + کارت ثبت‌نام -->
+    <div class="mt-10 lg:mt-14 grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-10">
+
+      <!-- بخش بزرگ‌تر: معرفی و محتوای دوره -->
+      <div class="lg:col-span-2 order-2 lg:order-1 space-y-8">
+
+        <!-- دربارهٔ دوره -->
+        <section id="about" class="rounded-2xl bg-white border border-slate-200/70 shadow-soft p-6 sm:p-8 scroll-mt-24">
+          <h2 class="flex items-center gap-2.5 text-lg sm:text-xl font-bold text-slate-900">
+            <span aria-hidden="true" class="grid place-items-center w-9 h-9 rounded-xl bg-primary/10 text-primary">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" /><path d="M12 16v-4" /><path d="M12 8h.01" /></svg>
+            </span>
+            دربارهٔ دوره
+          </h2>
+          <div class="mt-4 space-y-4 text-[0.93rem] leading-8 text-slate-600">
+            <p>
+              این دوره برای کسانی است که می‌خواهند از صفر با دنیای هوش مصنوعی آشنا شوند و در نهایت بتوانند
+              ایده‌های خودشان را با ابزارهای امروزی پیاده کنند. تمرکز دوره روی <strong class="font-semibold text-slate-800">فهم عملی</strong>
+              است، نه حفظ فرمول.
+            </p>
+            <p>
+              در طول دوره یاد می‌گیرید داده را آماده کنید، مدل‌های یادگیری ماشین را بسازید و ارزیابی کنید،
+              از مدل‌های زبانی و APIهای هوش مصنوعی در پروژه‌های واقعی استفاده کنید و یک نمونهٔ اولیهٔ کاربردی
+              تحویل بدهید.
+            </p>
+            <div class="rounded-xl bg-slate-50 border border-slate-200/70 p-4">
+              <p class="text-[0.83rem] font-semibold text-slate-700">پیش‌نیازها</p>
+              <p class="mt-1.5 text-[0.85rem] leading-7 text-slate-500">
+                آشنایی مقدماتی با پایتون کافی است (حلقه، تابع، لیست). ریاضیات دوره به‌صورت شهودی و در حد نیاز توضیح داده می‌شود.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- آنچه یاد می‌گیرید -->
+        <section id="outcomes" class="rounded-2xl bg-white border border-slate-200/70 shadow-soft p-6 sm:p-8 scroll-mt-24">
+          <h2 class="flex items-center gap-2.5 text-lg sm:text-xl font-bold text-slate-900">
+            <span aria-hidden="true" class="grid place-items-center w-9 h-9 rounded-xl bg-primary/10 text-primary">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>
+            </span>
+            آنچه یاد می‌گیرید
+          </h2>
+          <ul class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3 list-none">
+            <li class="flex items-start gap-2.5 text-[0.9rem] leading-7 text-slate-600">
+              <svg class="mt-1 shrink-0 text-primary" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>
+              مبانی هوش مصنوعی و یادگیری ماشین
+            </li>
+            <li class="flex items-start gap-2.5 text-[0.9rem] leading-7 text-slate-600">
+              <svg class="mt-1 shrink-0 text-primary" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>
+              آماده‌سازی و تحلیل داده با pandas
+            </li>
+            <li class="flex items-start gap-2.5 text-[0.9rem] leading-7 text-slate-600">
+              <svg class="mt-1 shrink-0 text-primary" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>
+              ساخت و ارزیابی مدل با scikit-learn
+            </li>
+            <li class="flex items-start gap-2.5 text-[0.9rem] leading-7 text-slate-600">
+              <svg class="mt-1 shrink-0 text-primary" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>
+              کار با مدل‌های زبانی و APIهای هوش مصنوعی
+            </li>
+            <li class="flex items-start gap-2.5 text-[0.9rem] leading-7 text-slate-600">
+              <svg class="mt-1 shrink-0 text-primary" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>
+              مهندسی پرامپت و طراحی دستیار هوشمند
+            </li>
+            <li class="flex items-start gap-2.5 text-[0.9rem] leading-7 text-slate-600">
+              <svg class="mt-1 shrink-0 text-primary" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>
+              انتشار پروژه و ساخت نمونهٔ اولیه
+            </li>
+          </ul>
+        </section>
+
+        <!-- جلسات دوره -->
+        <section id="sessions" class="rounded-2xl bg-white border border-slate-200/70 shadow-soft p-6 sm:p-8 scroll-mt-24">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <h2 class="flex items-center gap-2.5 text-lg sm:text-xl font-bold text-slate-900">
+              <span aria-hidden="true" class="grid place-items-center w-9 h-9 rounded-xl bg-primary/10 text-primary">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2.5" /><path d="M8 3v4M16 3v4M3 10h18" /></svg>
+              </span>
+              جلسات دوره
+            </h2>
+            <span class="rounded-full bg-slate-100 px-3 py-1 text-[0.72rem] font-semibold text-slate-500">۱۲ جلسه · ۴ بخش</span>
+          </div>
+
+          <ol class="mt-5 space-y-6 list-none">
+            <!-- بخش ۱ -->
+            <li>
+              <div class="flex items-center gap-2 mb-3">
+                <span class="grid place-items-center w-6 h-6 rounded-lg bg-primary text-[0.7rem] font-bold text-white">۱</span>
+                <h3 class="text-[0.95rem] font-bold text-slate-800">بخش اول — پایه‌ها و داده</h3>
+              </div>
+              <ul class="space-y-2.5 list-none pr-1">
+                <li class="group flex gap-3 rounded-xl border border-slate-200/70 bg-slate-50/60 p-3.5 transition-colors duration-300 hover:border-primary/30 hover:bg-primary/5">
+                  <span class="mt-0.5 grid place-items-center w-7 h-7 shrink-0 rounded-lg bg-white border border-slate-200 text-[0.72rem] font-bold text-slate-500 group-hover:border-primary/30 group-hover:text-primary">۰۱</span>
+                  <div>
+                    <p class="text-[0.89rem] font-semibold text-slate-800">هوش مصنوعی چیست؟</p>
+                    <p class="mt-1 text-[0.82rem] leading-6 text-slate-500">مرور تاریخچه، شاخه‌ها و کاربردهای امروزی هوش مصنوعی.</p>
+                  </div>
+                </li>
+                <li class="group flex gap-3 rounded-xl border border-slate-200/70 bg-slate-50/60 p-3.5 transition-colors duration-300 hover:border-primary/30 hover:bg-primary/5">
+                  <span class="mt-0.5 grid place-items-center w-7 h-7 shrink-0 rounded-lg bg-white border border-slate-200 text-[0.72rem] font-bold text-slate-500 group-hover:border-primary/30 group-hover:text-primary">۰۲</span>
+                  <div>
+                    <p class="text-[0.89rem] font-semibold text-slate-800">کار با داده</p>
+                    <p class="mt-1 text-[0.82rem] leading-6 text-slate-500">خواندن، پاک‌سازی و آماده‌سازی داده با pandas.</p>
+                  </div>
+                </li>
+                <li class="group flex gap-3 rounded-xl border border-slate-200/70 bg-slate-50/60 p-3.5 transition-colors duration-300 hover:border-primary/30 hover:bg-primary/5">
+                  <span class="mt-0.5 grid place-items-center w-7 h-7 shrink-0 rounded-lg bg-white border border-slate-200 text-[0.72rem] font-bold text-slate-500 group-hover:border-primary/30 group-hover:text-primary">۰۳</span>
+                  <div>
+                    <p class="text-[0.89rem] font-semibold text-slate-800">نگاهی به یادگیری ماشین</p>
+                    <p class="mt-1 text-[0.82rem] leading-6 text-slate-500">تفاوت یادگیری نظارت‌شده و بدون نظارت با مثال‌های ساده.</p>
+                  </div>
+                </li>
+              </ul>
+            </li>
+
+            <!-- بخش ۲ -->
+            <li>
+              <div class="flex items-center gap-2 mb-3">
+                <span class="grid place-items-center w-6 h-6 rounded-lg bg-primary text-[0.7rem] font-bold text-white">۲</span>
+                <h3 class="text-[0.95rem] font-bold text-slate-800">بخش دوم — مدل‌سازی</h3>
+              </div>
+              <ul class="space-y-2.5 list-none pr-1">
+                <li class="group flex gap-3 rounded-xl border border-slate-200/70 bg-slate-50/60 p-3.5 transition-colors duration-300 hover:border-primary/30 hover:bg-primary/5">
+                  <span class="mt-0.5 grid place-items-center w-7 h-7 shrink-0 rounded-lg bg-white border border-slate-200 text-[0.72rem] font-bold text-slate-500 group-hover:border-primary/30 group-hover:text-primary">۰۴</span>
+                  <div>
+                    <p class="text-[0.89rem] font-semibold text-slate-800">رگرسیون و طبقه‌بندی</p>
+                    <p class="mt-1 text-[0.82rem] leading-6 text-slate-500">ساخت اولین مدل‌ها با scikit-learn و درک خروجی آن‌ها.</p>
+                  </div>
+                </li>
+                <li class="group flex gap-3 rounded-xl border border-slate-200/70 bg-slate-50/60 p-3.5 transition-colors duration-300 hover:border-primary/30 hover:bg-primary/5">
+                  <span class="mt-0.5 grid place-items-center w-7 h-7 shrink-0 rounded-lg bg-white border border-slate-200 text-[0.72rem] font-bold text-slate-500 group-hover:border-primary/30 group-hover:text-primary">۰۵</span>
+                  <div>
+                    <p class="text-[0.89rem] font-semibold text-slate-800">ارزیابی مدل</p>
+                    <p class="mt-1 text-[0.82rem] leading-6 text-slate-500">دقت، بیش‌برازش و راه‌های جلوگیری از آن.</p>
+                  </div>
+                </li>
+                <li class="group flex gap-3 rounded-xl border border-slate-200/70 bg-slate-50/60 p-3.5 transition-colors duration-300 hover:border-primary/30 hover:bg-primary/5">
+                  <span class="mt-0.5 grid place-items-center w-7 h-7 shrink-0 rounded-lg bg-white border border-slate-200 text-[0.72rem] font-bold text-slate-500 group-hover:border-primary/30 group-hover:text-primary">۰۶</span>
+                  <div>
+                    <p class="text-[0.89rem] font-semibold text-slate-800">شبکه‌های عصبی به زبان ساده</p>
+                    <p class="mt-1 text-[0.82rem] leading-6 text-slate-500">نورون، لایه و آموزش شبکه بدون ورود به ریاضیات سنگین.</p>
+                  </div>
+                </li>
+              </ul>
+            </li>
+
+            <!-- بخش ۳ -->
+            <li>
+              <div class="flex items-center gap-2 mb-3">
+                <span class="grid place-items-center w-6 h-6 rounded-lg bg-primary text-[0.7rem] font-bold text-white">۳</span>
+                <h3 class="text-[0.95rem] font-bold text-slate-800">بخش سوم — هوش مصنوعی مولد</h3>
+              </div>
+              <ul class="space-y-2.5 list-none pr-1">
+                <li class="group flex gap-3 rounded-xl border border-slate-200/70 bg-slate-50/60 p-3.5 transition-colors duration-300 hover:border-primary/30 hover:bg-primary/5">
+                  <span class="mt-0.5 grid place-items-center w-7 h-7 shrink-0 rounded-lg bg-white border border-slate-200 text-[0.72rem] font-bold text-slate-500 group-hover:border-primary/30 group-hover:text-primary">۰۷</span>
+                  <div>
+                    <p class="text-[0.89rem] font-semibold text-slate-800">مدل‌های زبانی چگونه کار می‌کنند</p>
+                    <p class="mt-1 text-[0.82rem] leading-6 text-slate-500">توکن، embedding و آنچه داخل یک مدل زبانی می‌گذرد.</p>
+                  </div>
+                </li>
+                <li class="group flex gap-3 rounded-xl border border-slate-200/70 bg-slate-50/60 p-3.5 transition-colors duration-300 hover:border-primary/30 hover:bg-primary/5">
+                  <span class="mt-0.5 grid place-items-center w-7 h-7 shrink-0 rounded-lg bg-white border border-slate-200 text-[0.72rem] font-bold text-slate-500 group-hover:border-primary/30 group-hover:text-primary">۰۸</span>
+                  <div>
+                    <p class="text-[0.89rem] font-semibold text-slate-800">مهندسی پرامپت</p>
+                    <p class="mt-1 text-[0.82rem] leading-6 text-slate-500">نوشتن پرامپت دقیق برای گرفتن پاسخ‌های قابل‌اعتماد.</p>
+                  </div>
+                </li>
+                <li class="group flex gap-3 rounded-xl border border-slate-200/70 bg-slate-50/60 p-3.5 transition-colors duration-300 hover:border-primary/30 hover:bg-primary/5">
+                  <span class="mt-0.5 grid place-items-center w-7 h-7 shrink-0 rounded-lg bg-white border border-slate-200 text-[0.72rem] font-bold text-slate-500 group-hover:border-primary/30 group-hover:text-primary">۰۹</span>
+                  <div>
+                    <p class="text-[0.89rem] font-semibold text-slate-800">اتصال به APIها</p>
+                    <p class="mt-1 text-[0.82rem] leading-6 text-slate-500">فراخوانی مدل از کد و ساخت یک دستیار ساده.</p>
+                  </div>
+                </li>
+              </ul>
+            </li>
+
+            <!-- بخش ۴ -->
+            <li>
+              <div class="flex items-center gap-2 mb-3">
+                <span class="grid place-items-center w-6 h-6 rounded-lg bg-primary text-[0.7rem] font-bold text-white">۴</span>
+                <h3 class="text-[0.95rem] font-bold text-slate-800">بخش چهارم — پروژه و انتشار</h3>
+              </div>
+              <ul class="space-y-2.5 list-none pr-1">
+                <li class="group flex gap-3 rounded-xl border border-slate-200/70 bg-slate-50/60 p-3.5 transition-colors duration-300 hover:border-primary/30 hover:bg-primary/5">
+                  <span class="mt-0.5 grid place-items-center w-7 h-7 shrink-0 rounded-lg bg-white border border-slate-200 text-[0.72rem] font-bold text-slate-500 group-hover:border-primary/30 group-hover:text-primary">۱۰</span>
+                  <div>
+                    <p class="text-[0.89rem] font-semibold text-slate-800">طراحی پروژهٔ پایانی</p>
+                    <p class="mt-1 text-[0.82rem] leading-6 text-slate-500">انتخاب مسئله، تعریف دامنه و برنامهٔ اجرا.</p>
+                  </div>
+                </li>
+                <li class="group flex gap-3 rounded-xl border border-slate-200/70 bg-slate-50/60 p-3.5 transition-colors duration-300 hover:border-primary/30 hover:bg-primary/5">
+                  <span class="mt-0.5 grid place-items-center w-7 h-7 shrink-0 rounded-lg bg-white border border-slate-200 text-[0.72rem] font-bold text-slate-500 group-hover:border-primary/30 group-hover:text-primary">۱۱</span>
+                  <div>
+                    <p class="text-[0.89rem] font-semibold text-slate-800">ساخت رابط کاربری نمونه</p>
+                    <p class="mt-1 text-[0.82rem] leading-6 text-slate-500">اتصال مدل به یک رابط سادهٔ وب.</p>
+                  </div>
+                </li>
+                <li class="group flex gap-3 rounded-xl border border-slate-200/70 bg-slate-50/60 p-3.5 transition-colors duration-300 hover:border-primary/30 hover:bg-primary/5">
+                  <span class="mt-0.5 grid place-items-center w-7 h-7 shrink-0 rounded-lg bg-white border border-slate-200 text-[0.72rem] font-bold text-slate-500 group-hover:border-primary/30 group-hover:text-primary">۱۲</span>
+                  <div>
+                    <p class="text-[0.89rem] font-semibold text-slate-800">انتشار و ارائه</p>
+                    <p class="mt-1 text-[0.82rem] leading-6 text-slate-500">اجرای پروژه روی سرور و ارائهٔ نهایی.</p>
+                  </div>
+                </li>
+              </ul>
+            </li>
+          </ol>
+        </section>
+
+        <!-- پروژه‌ها و تمرین‌ها -->
+        <section id="projects" class="rounded-2xl bg-white border border-slate-200/70 shadow-soft p-6 sm:p-8 scroll-mt-24">
+          <h2 class="flex items-center gap-2.5 text-lg sm:text-xl font-bold text-slate-900">
+            <span aria-hidden="true" class="grid place-items-center w-9 h-9 rounded-xl bg-primary/10 text-primary">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6" /></svg>
+            </span>
+            پروژه‌ها و تمرین‌ها
+          </h2>
+          <p class="mt-3 text-[0.9rem] leading-8 text-slate-600">
+            در هر بخش یک تمرین کوتاه و در پایان دوره یک پروژهٔ کامل انجام می‌دهید؛ همهٔ پروژه‌ها با راهنما و کد نمونه همراه‌اند.
+          </p>
+          <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="rounded-xl border border-slate-200/70 p-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-soft">
+              <p class="text-[0.85rem] font-bold text-slate-800">تحلیل دادهٔ فروش</p>
+              <p class="mt-1.5 text-[0.8rem] leading-6 text-slate-500">پاک‌سازی یک دیتاست واقعی و استخراج سه بینش کلیدی.</p>
+            </div>
+            <div class="rounded-xl border border-slate-200/70 p-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-soft">
+              <p class="text-[0.85rem] font-bold text-slate-800">پیش‌بینی قیمت</p>
+              <p class="mt-1.5 text-[0.8rem] leading-6 text-slate-500">آموزش یک مدل رگرسیون و ارزیابی خطای آن.</p>
+            </div>
+            <div class="rounded-xl border border-slate-200/70 p-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-soft">
+              <p class="text-[0.85rem] font-bold text-slate-800">دستیار پاسخ‌گو</p>
+              <p class="mt-1.5 text-[0.8rem] leading-6 text-slate-500">ساخت چت‌بات روی داده‌های خودتان با API.</p>
+            </div>
+            <div class="rounded-xl border border-slate-200/70 p-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-soft">
+              <p class="text-[0.85rem] font-bold text-slate-800">پروژهٔ پایانی</p>
+              <p class="mt-1.5 text-[0.8rem] leading-6 text-slate-500">یک اپلیکیشن کوچک هوش مصنوعی از ایده تا انتشار.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- مدرس دوره -->
+        <section id="instructor" class="rounded-2xl bg-white border border-slate-200/70 shadow-soft p-6 sm:p-8 scroll-mt-24">
+          <h2 class="flex items-center gap-2.5 text-lg sm:text-xl font-bold text-slate-900">
+            <span aria-hidden="true" class="grid place-items-center w-9 h-9 rounded-xl bg-primary/10 text-primary">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.6" /><path d="M4.5 20a7.5 7.5 0 0 1 15 0" /></svg>
+            </span>
+            مدرس دوره
+          </h2>
+          <div class="mt-4 flex flex-col sm:flex-row items-center sm:items-start gap-5">
+            <img src="./assets/instructor-avatar-square.jpg" alt="تصویر مدرس دوره، مجتبی صیادی"
+              class="w-24 h-24 sm:w-28 sm:h-28 shrink-0 rounded-2xl object-cover ring-1 ring-slate-200 shadow-soft" />
+            <div class="text-center sm:text-right">
+              <p class="text-base font-bold text-slate-900">مجتبی صیادی</p>
+              <p class="mt-1 text-[0.8rem] font-medium text-primary">مهندس داده و مدرس هوش مصنوعی</p>
+              <p class="mt-3 text-[0.88rem] leading-7 text-slate-600">
+                بیش از ۸ سال تجربهٔ کار روی پروژه‌های داده و یادگیری ماشین؛ علاقه‌مند به آموزش مفاهیم پیچیده
+                به زبان ساده. مدرس کارگاه‌های عملی هوش مصنوعی برای تیم‌های محصول و توسعه.
+              </p>
+              <ul class="mt-3 flex flex-wrap justify-center sm:justify-start gap-2 list-none">
+                <li class="rounded-full bg-slate-100 px-2.5 py-1 text-[0.7rem] font-semibold text-slate-500">یادگیری ماشین</li>
+                <li class="rounded-full bg-slate-100 px-2.5 py-1 text-[0.7rem] font-semibold text-slate-500">مدل‌های زبانی</li>
+                <li class="rounded-full bg-slate-100 px-2.5 py-1 text-[0.7rem] font-semibold text-slate-500">تحلیل داده</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- سؤالات متداول -->
+        <section id="faq" class="rounded-2xl bg-white border border-slate-200/70 shadow-soft p-6 sm:p-8 scroll-mt-24">
+          <h2 class="flex items-center gap-2.5 text-lg sm:text-xl font-bold text-slate-900">
+            <span aria-hidden="true" class="grid place-items-center w-9 h-9 rounded-xl bg-primary/10 text-primary">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" /><path d="M9.5 9.5a2.5 2.5 0 1 1 3.6 2.3c-.6.3-1.1.9-1.1 1.6v.3" /><path d="M12 17h.01" /></svg>
+            </span>
+            سؤالات متداول
+          </h2>
+
+          <div class="mt-4 divide-y divide-slate-100">
+            <details class="group py-3.5" open>
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-3 rounded-lg text-[0.9rem] font-semibold text-slate-800 transition-colors duration-300 hover:text-primary">
+                آیا این دوره برای مبتدی‌ها مناسب است؟
+                <svg class="shrink-0 text-slate-400 transition-transform duration-300 group-open:rotate-180" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg>
+              </summary>
+              <p class="mt-2.5 pr-0.5 text-[0.85rem] leading-7 text-slate-500">
+                بله. دوره از مفاهیم پایه شروع می‌شود و تنها پیش‌نیاز آن آشنایی مقدماتی با پایتون است. اگر با متغیر، حلقه و تابع آشنا باشید، همهٔ مباحث را می‌توانید دنبال کنید.
+              </p>
+            </details>
+
+            <details class="group py-3.5">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-3 rounded-lg text-[0.9rem] font-semibold text-slate-800 transition-colors duration-300 hover:text-primary">
+                چگونه به جلسات دسترسی پیدا می‌کنم؟
+                <svg class="shrink-0 text-slate-400 transition-transform duration-300 group-open:rotate-180" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg>
+              </summary>
+              <p class="mt-2.5 pr-0.5 text-[0.85rem] leading-7 text-slate-500">
+                بعد از ثبت‌نام، ویدیوها و تمرین‌های هر جلسه در پنل کاربری شما فعال می‌شود و در تمام مدت دوره در دسترس است.
+              </p>
+            </details>
+
+            <details class="group py-3.5">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-3 rounded-lg text-[0.9rem] font-semibold text-slate-800 transition-colors duration-300 hover:text-primary">
+                آیا باید ریاضیات پیشرفته بلد باشم؟
+                <svg class="shrink-0 text-slate-400 transition-transform duration-300 group-open:rotate-180" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg>
+              </summary>
+              <p class="mt-2.5 pr-0.5 text-[0.85rem] leading-7 text-slate-500">
+                نه. هرجا به مفهوم ریاضی نیاز باشد، به‌صورت شهودی و در حد کاربرد توضیح داده می‌شود؛ تمرکز دوره روی پیاده‌سازی عملی است.
+              </p>
+            </details>
+
+            <details class="group py-3.5">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-3 rounded-lg text-[0.9rem] font-semibold text-slate-800 transition-colors duration-300 hover:text-primary">
+                آیا گواهی پایان دوره دریافت می‌کنم؟
+                <svg class="shrink-0 text-slate-400 transition-transform duration-300 group-open:rotate-180" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg>
+              </summary>
+              <p class="mt-2.5 pr-0.5 text-[0.85rem] leading-7 text-slate-500">
+                بله، پس از تحویل پروژهٔ پایانی و تأیید آن، گواهی پایان دورهٔ آکادمی کد صادر می‌شود.
+              </p>
+            </details>
+          </div>
+        </section>
+
+        <!-- دوره‌های مرتبط -->
+        <section id="related" class="scroll-mt-24">
+          <h2 class="text-lg sm:text-xl font-bold text-slate-900">دوره‌های مرتبط</h2>
+          <p class="mt-1.5 text-[0.85rem] text-slate-500">مسیر یادگیری‌ات را ادامه بده.</p>
+
+          <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <a href="#" class="group flex flex-col rounded-2xl bg-white border border-slate-200/70 p-5 shadow-soft transition-all duration-300 hover:-translate-y-1 hover:border-primary/30 hover:shadow-lift">
+              <span class="grid place-items-center w-10 h-10 rounded-xl bg-primary/10 text-primary">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 6-6 6 6 6M16 6l6 6-6 6" /></svg>
+              </span>
+              <p class="mt-3.5 text-[0.92rem] font-bold text-slate-800 group-hover:text-primary transition-colors duration-300">برنامه‌نویسی وب</p>
+              <p class="mt-1.5 text-[0.8rem] leading-6 text-slate-500">HTML، CSS و JavaScript تا ساخت پروژهٔ واقعی.</p>
+              <span class="mt-3 inline-flex items-center gap-1 text-[0.78rem] font-semibold text-primary">
+                مشاهدهٔ دوره
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m13 6 6 6-6 6" /></svg>
+              </span>
+            </a>
+
+            <a href="#" class="group flex flex-col rounded-2xl bg-white border border-slate-200/70 p-5 shadow-soft transition-all duration-300 hover:-translate-y-1 hover:border-primary/30 hover:shadow-lift">
+              <span class="grid place-items-center w-10 h-10 rounded-xl bg-primary/10 text-primary">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5" /><path d="M7 9h10M7 13h6" /></svg>
+              </span>
+              <p class="mt-3.5 text-[0.92rem] font-bold text-slate-800 group-hover:text-primary transition-colors duration-300">هوش مصنوعی در پروژه‌ها</p>
+              <p class="mt-1.5 text-[0.8rem] leading-6 text-slate-500">کاربرد عملی مدل‌ها در محصولات واقعی.</p>
+              <span class="mt-3 inline-flex items-center gap-1 text-[0.78rem] font-semibold text-primary">
+                مشاهدهٔ دوره
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m13 6 6 6-6 6" /></svg>
+              </span>
+            </a>
+
+            <a href="#" class="group flex flex-col rounded-2xl bg-white border border-slate-200/70 p-5 shadow-soft transition-all duration-300 hover:-translate-y-1 hover:border-primary/30 hover:shadow-lift">
+              <span class="grid place-items-center w-10 h-10 rounded-xl bg-primary/10 text-primary">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5M4 19h16" /><path d="m7 15 4-5 3 3 4-6" /></svg>
+              </span>
+              <p class="mt-3.5 text-[0.92rem] font-bold text-slate-800 group-hover:text-primary transition-colors duration-300">تحلیل داده با پایتون</p>
+              <p class="mt-1.5 text-[0.8rem] leading-6 text-slate-500">pandas، مصورسازی و استخراج بینش از داده.</p>
+              <span class="mt-3 inline-flex items-center gap-1 text-[0.78rem] font-semibold text-primary">
+                مشاهدهٔ دوره
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m13 6 6 6-6 6" /></svg>
+              </span>
+            </a>
+          </div>
+        </section>
+      </div>
+
+      <!-- ۳) بخش کوچک‌تر: کارت خلاصه و ثبت‌نام (چسبان در دسکتاپ) -->
+      <aside class="lg:col-span-1 order-1 lg:order-2">
+        <div class="lg:sticky lg:top-24 rounded-2xl bg-white border border-slate-200/70 shadow-lift overflow-hidden">
+
+          <!-- سربرگ کارت -->
+          <div class="relative bg-gradient-to-l from-primary to-indigo-500 px-6 py-5 text-white">
+            <div aria-hidden="true" class="absolute inset-0 opacity-25 [background-image:radial-gradient(circle_at_20%_20%,white_0,transparent_45%),radial-gradient(circle_at_80%_80%,white_0,transparent_45%)]"></div>
+            <p class="relative text-[0.78rem] font-medium text-indigo-100">دورهٔ آنلاین · ویدیویی</p>
+            <p class="relative mt-1 text-2xl font-bold">رایگان</p>
+            <p class="relative mt-1 text-[0.72rem] text-indigo-100/90">برای شروع، همین حالا ثبت‌نام کنید</p>
+          </div>
+
+          <div class="px-6 py-5">
+            <!-- امتیاز -->
+            <div class="flex items-center justify-between gap-3">
+              <div class="flex items-center gap-1.5">
+                <svg class="text-amber-400" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9Z" /></svg>
+                <span class="text-[0.95rem] font-bold text-slate-900">۴٫۸</span>
+                <span class="text-[0.78rem] text-slate-400">از ۵</span>
+              </div>
+              <span class="text-[0.75rem] text-slate-400">۱۲۴ نظر</span>
+            </div>
+
+            <dl class="mt-4 divide-y divide-slate-100 text-[0.83rem]">
+              <div class="flex items-center justify-between gap-3 py-2.5">
+                <dt class="flex items-center gap-2 text-slate-500">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5M4 19h16" /><path d="m7 15 4-5 3 3 4-6" /></svg>
+                  سطح دوره
+                </dt>
+                <dd class="font-semibold text-slate-800">مقدماتی تا متوسط</dd>
+              </div>
+              <div class="flex items-center justify-between gap-3 py-2.5">
+                <dt class="flex items-center gap-2 text-slate-500">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 8v4l2.5 2.5" /></svg>
+                  مدت دوره
+                </dt>
+                <dd class="font-semibold text-slate-800">۱۲ جلسه · ~۲۴ ساعت</dd>
+              </div>
+              <div class="flex items-center justify-between gap-3 py-2.5">
+                <dt class="flex items-center gap-2 text-slate-500">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="14" height="12" rx="2" /><path d="m16 10 6-3v12l-6-3" /></svg>
+                  شیوهٔ برگزاری
+                </dt>
+                <dd class="font-semibold text-slate-800">ویدیویی · آنلاین</dd>
+              </div>
+              <div class="flex items-center justify-between gap-3 py-2.5">
+                <dt class="flex items-center gap-2 text-slate-500">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 7.5 12 12l9-4.5Z" /><path d="M6 10v4.5c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5V10" /></svg>
+                  پیش‌نیاز
+                </dt>
+                <dd class="font-semibold text-slate-800">آشنایی مقدماتی با پایتون</dd>
+              </div>
+            </dl>
+
+            <a href="./auth.html#signup"
+              class="mt-4 inline-flex w-full h-12 items-center justify-center gap-2 rounded-xl font-bold text-sm text-white
+                     bg-gradient-to-l from-primary to-indigo-500 shadow-[0_6px_18px_rgba(79,70,229,0.28)]
+                     transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_10px_24px_rgba(79,70,229,0.38)]
+                     hover:from-primary-dark hover:to-primary active:translate-y-0">
+              ثبت‌نام در دوره
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m13 6 6 6-6 6" /></svg>
+            </a>
+
+            <p class="mt-3 flex items-center justify-center gap-1.5 text-center text-[0.72rem] text-slate-400">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v6c0 4 3 7.4 7 9 4-1.6 7-5 7-9V6Z" /><path d="m9 12 2 2 4-4" /></svg>
+              دسترسی مادام‌العمر به جلسات
+            </p>
+          </div>
+        </div>
+
+        <!-- لینک‌های سریع بخش‌ها (دسکتاپ) -->
+        <nav aria-label="فهرست بخش‌های دوره" class="hidden lg:block mt-4 rounded-2xl bg-white border border-slate-200/70 shadow-soft p-4">
+          <p class="text-[0.78rem] font-bold text-slate-700">در این صفحه</p>
+          <ul class="mt-2.5 space-y-1 list-none text-[0.8rem]">
+            <li><a href="#about" class="block rounded-lg px-2.5 py-1.5 text-slate-500 transition-colors duration-300 hover:bg-primary/5 hover:text-primary">دربارهٔ دوره</a></li>
+            <li><a href="#outcomes" class="block rounded-lg px-2.5 py-1.5 text-slate-500 transition-colors duration-300 hover:bg-primary/5 hover:text-primary">آنچه یاد می‌گیرید</a></li>
+            <li><a href="#sessions" class="block rounded-lg px-2.5 py-1.5 text-slate-500 transition-colors duration-300 hover:bg-primary/5 hover:text-primary">جلسات دوره</a></li>
+            <li><a href="#projects" class="block rounded-lg px-2.5 py-1.5 text-slate-500 transition-colors duration-300 hover:bg-primary/5 hover:text-primary">پروژه‌ها و تمرین‌ها</a></li>
+            <li><a href="#instructor" class="block rounded-lg px-2.5 py-1.5 text-slate-500 transition-colors duration-300 hover:bg-primary/5 hover:text-primary">مدرس دوره</a></li>
+            <li><a href="#faq" class="block rounded-lg px-2.5 py-1.5 text-slate-500 transition-colors duration-300 hover:bg-primary/5 hover:text-primary">سؤالات متداول</a></li>
+          </ul>
+        </nav>
+      </aside>
+    </div>
+  </main>
+
+  <!-- ================= فوتر ================= -->
+  <footer class="relative mt-20 bg-slate-900 text-slate-300">
+    <div class="absolute inset-x-0 top-0 h-px bg-gradient-to-l from-transparent via-indigo-500/60 to-transparent"></div>
+
+    <div class="max-w-7xl mx-auto px-5 pt-14 pb-8">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8">
+
+        <!-- معرفی -->
+        <div class="lg:col-span-4 space-y-3">
+          <a href="./index.html" aria-label="آکادمی کد" class="group inline-flex items-center gap-2.5 no-underline whitespace-nowrap">
+            <span class="shrink-0 w-10 h-10 rounded-[13px] shadow-[0_6px_16px_-4px_rgba(79,70,229,0.55)] ring-1 ring-white/10 transition-transform duration-300 ease-smooth group-hover:-rotate-6 group-hover:scale-105">
+              <img src="./assets/logo-mark.svg" alt="" class="w-full h-full rounded-[13px]" width="40" height="40" />
+            </span>
+            <span class="text-[1.05rem] font-bold tracking-tight text-white">آکادمی <span class="bg-gradient-to-l from-indigo-300 to-indigo-400 bg-clip-text text-transparent">کد</span></span>
+          </a>
+          <p class="text-sm leading-7 text-slate-400 max-w-sm">
+            آکادمی کد یک پلتفرم آموزشی برای یادگیری مهارت‌های برنامه‌نویسی، داده و طراحی است.
+          </p>
+        </div>
+
+        <!-- لینک‌ها -->
+        <div class="lg:col-span-2">
+          <h3 class="text-white font-semibold text-sm mb-4">دسترسی سریع</h3>
+          <ul class="space-y-2.5 list-none">
+            <li><a href="./index.html" class="text-sm text-slate-400 hover:text-indigo-400 transition-colors duration-300">خانه</a></li>
+            <li><a href="./index.html#courses" class="text-sm text-slate-400 hover:text-indigo-400 transition-colors duration-300">دوره‌ها</a></li>
+            <li><a href="./ai-course.html" class="text-sm text-slate-400 hover:text-indigo-400 transition-colors duration-300">هوش مصنوعی</a></li>
+            <li><a href="./auth.html#login" class="text-sm text-slate-400 hover:text-indigo-400 transition-colors duration-300">ورود</a></li>
+          </ul>
+        </div>
+
+        <div class="lg:col-span-2">
+          <h3 class="text-white font-semibold text-sm mb-4">حساب کاربری</h3>
+          <ul class="space-y-2.5 list-none">
+            <li><a href="./auth.html#login" class="text-sm text-slate-400 hover:text-indigo-400 transition-colors duration-300">ورود</a></li>
+            <li><a href="./auth.html#signup" class="text-sm text-slate-400 hover:text-indigo-400 transition-colors duration-300">ثبت‌نام</a></li>
+            <li><a href="#" class="text-sm text-slate-400 hover:text-indigo-400 transition-colors duration-300">پنل کاربری</a></li>
+          </ul>
+        </div>
+
+        <!-- خبرنامه -->
+        <div class="lg:col-span-4 space-y-4">
+          <h3 class="text-white font-semibold text-sm">عضویت در خبرنامه</h3>
+          <form class="flex items-center gap-2" onsubmit="event.preventDefault();">
+            <div class="relative flex-1">
+              <input type="email" dir="ltr" required placeholder="ایمیل شما"
+                class="w-full h-11 pr-4 pl-11 rounded-xl bg-slate-800/70 border border-slate-700/70 text-sm text-white placeholder:text-slate-500 outline-none transition-all duration-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/30" />
+              <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></svg>
+              </span>
+            </div>
+            <button type="submit" class="h-11 px-5 rounded-xl bg-gradient-to-br from-indigo-600 to-indigo-500 text-white text-sm font-semibold whitespace-nowrap transition-all duration-300 hover:-translate-y-0.5">عضویت</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="mt-12 pt-6 border-t border-slate-800/80 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+        <p class="text-center md:text-right">© ۱۴۰۴ آکادمی کد — تمامی حقوق محفوظ است.</p>
+        <ul class="flex items-center gap-5 list-none">
+          <li><a href="#" class="hover:text-indigo-400 transition-colors duration-300">قوانین و مقررات</a></li>
+          <li><a href="#" class="hover:text-indigo-400 transition-colors duration-300">حریم خصوصی</a></li>
+          <li><a href="#faq" class="hover:text-indigo-400 transition-colors duration-300">سوالات متداول</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
