@@ -613,9 +613,6 @@
     font-size: var(--text-xs);
     line-height: var(--tw-leading, var(--text-xs--line-height));
   }
-  .text-\[0\.95rem\] {
-    font-size: 0.95rem;
-  }
   .text-\[1\.15rem\] {
     font-size: 1.15rem;
   }
