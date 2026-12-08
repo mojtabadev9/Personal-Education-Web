@@ -45,6 +45,8 @@
     --default-font-family: var(--font-sans);
     --default-mono-font-family: var(--font-mono);
     --color-primary: #4f46e5;
+    --color-primary-dark: #4338ca;
+    --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
   }
 }
 @layer base {
@@ -609,9 +611,6 @@
     font-size: var(--text-xs);
     line-height: var(--tw-leading, var(--text-xs--line-height));
   }
-  .text-\[0\.95rem\] {
-    font-size: 0.95rem;
-  }
   .text-\[1\.15rem\] {
     font-size: 1.15rem;
   }
@@ -676,6 +675,14 @@
     --tw-shadow: 0 4px 14px var(--tw-shadow-color, rgba(79,70,229,0.35));
     box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
   }
+  .shadow-lift {
+    --tw-shadow: 0 8px 24px var(--tw-shadow-color, rgba(15, 23, 42, 0.1)), 0 2px 6px var(--tw-shadow-color, rgba(15, 23, 42, 0.05));
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+  .shadow-soft {
+    --tw-shadow: 0 1px 2px var(--tw-shadow-color, rgba(15, 23, 42, 0.04)), 0 4px 16px var(--tw-shadow-color, rgba(15, 23, 42, 0.06));
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
   .backdrop-blur-md {
     --tw-backdrop-blur: blur(var(--blur-md));
     -webkit-backdrop-filter: var(--tw-backdrop-blur, ) var(--tw-backdrop-brightness, ) var(--tw-backdrop-contrast, ) var(--tw-backdrop-grayscale, ) var(--tw-backdrop-hue-rotate, ) var(--tw-backdrop-invert, ) var(--tw-backdrop-opacity, ) var(--tw-backdrop-saturate, ) var(--tw-backdrop-sepia, );
@@ -708,6 +715,10 @@
   .ease-out {
     --tw-ease: var(--ease-out);
     transition-timing-function: var(--ease-out);
+  }
+  .ease-smooth {
+    --tw-ease: var(--ease-smooth);
+    transition-timing-function: var(--ease-smooth);
   }
   .outline-none {
     --tw-outline-style: none;
@@ -789,6 +800,10 @@
     }
     .hover\:from-indigo-500:hover {
       --tw-gradient-from: var(--color-indigo-500);
+      --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
+    }
+    .hover\:from-primary-dark:hover {
+      --tw-gradient-from: var(--color-primary-dark);
       --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
     }
     .hover\:to-indigo-400:hover {
@@ -934,6 +949,10 @@
     .md\:opacity-100 {
       opacity: 100%;
     }
+    .md\:shadow-lift {
+      --tw-shadow: 0 8px 24px var(--tw-shadow-color, rgba(15, 23, 42, 0.1)), 0 2px 6px var(--tw-shadow-color, rgba(15, 23, 42, 0.05));
+      box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+    }
     .md\:shadow-none {
       --tw-shadow: 0 0 #0000;
       box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
@@ -951,6 +970,10 @@
     .md\:duration-300 {
       --tw-duration: 300ms;
       transition-duration: 300ms;
+    }
+    .md\:ease-smooth {
+      --tw-ease: var(--ease-smooth);
+      transition-timing-function: var(--ease-smooth);
     }
     @media (hover: hover) {
       :is(:where(.group):hover .md\:group-hover\:visible) {
