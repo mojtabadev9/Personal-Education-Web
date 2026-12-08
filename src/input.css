@@ -1,0 +1,31 @@
+@import "tailwindcss";
+
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* این کد کمک می‌کند سایت در موبایل‌های مختلف، مخصوصاً موبایل‌های دارای Notch و Navbar ثابت، درست و مرتب نمایش داده شود. */
+
+:root {
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+/* وقتی با اسکرول به یک بخش می‌رویم، مشخص می‌کند از بالای صفحه چقدر فاصله بماند */
+html {
+  scroll-padding-top: calc(env(safe-area-inset-top, 0px) + 5rem);
+}
+
+@layer base {
+  @font-face {
+    font-family: "Main";
+    src: url("../fonts/YekanBakh-VF.ttf");
+  }
+
+  * {
+    font-family: "Main";
+  }
+}
+@theme {
+  --color-primary: #4f46e5;
+  --color-primary-dark: #4338ca;
+}
