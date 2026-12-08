@@ -30,6 +30,7 @@
     --spacing: 0.25rem;
     --container-sm: 24rem;
     --container-xl: 36rem;
+    --container-3xl: 48rem;
     --container-7xl: 80rem;
     --text-xs: 0.75rem;
     --text-xs--line-height: calc(1 / 0.75);
