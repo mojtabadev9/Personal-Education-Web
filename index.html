@@ -1,12 +1,13 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
-  <!DOCTYPE html>
-<html lang="fa" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>آکادمی کد</title>
  <link rel="stylesheet" href="./src/output.css">
+  <title>آکادمی کد | آکادمی برنامه‌نویسی</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/logo-mark.svg" />
+  <link rel="stylesheet" href="./src/output.css" />
 </head>
 
 <body class="font-vazir bg-slate-50 text-slate-800 antialiased min-h-screen">
@@ -15,14 +16,16 @@
     <div class="max-w-7xl mx-auto px-5 h-[72px] flex items-center justify-between gap-6 relative">
 
       <!-- لوگو -->
-      <a href="#" class="group flex items-center gap-2.5 no-underline text-slate-800 font-bold text-[1.15rem] whitespace-nowrap">
-        <span class="grid place-items-center w-9 h-9 rounded-xl bg-gradient-to-br from-primary to-indigo-400 text-white transition-transform duration-300 ease-smooth group-hover:-rotate-6 group-hover:scale-105">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M22 10 12 5 2 10l10 5 10-5Z" />
-            <path d="M6 12v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5" />
-          </svg>
+      <a href="#" aria-label="آکادمی کد" class="group flex items-center gap-2.5 no-underline whitespace-nowrap">
+        <!-- نشان گرافیکی لوگو -->
+        <span class="shrink-0 w-10 h-10 rounded-[13px] shadow-[0_6px_16px_-4px_rgba(79,70,229,0.55)] ring-1 ring-indigo-900/10 transition-transform duration-300 ease-smooth group-hover:-rotate-6 group-hover:scale-105">
+          <img src="./assets/logo-mark.svg" alt="" class="w-full h-full rounded-[13px]" width="40" height="40" />
         </span>
-        <span>آکادمی <b class="text-primary">کد</b></span>
+
+        <!-- وردمارک: آکادمی با وزن سبک‌تر + کد با گرادیان -->
+        <span class="flex flex-col leading-none">
+          <span class="text-[1.05rem] font-bold tracking-tight text-slate-800">آکادمی <span class="bg-gradient-to-l from-indigo-400 to-primary bg-clip-text text-transparent">کد</span></span>
+        </span>
       </a>
 
       <!-- چک‌باکس مخفی برای منوی موبایل -->
@@ -89,10 +92,10 @@
 
           <!-- دکمه‌های ورود و ثبت‌نام -->
           <div class="flex flex-col md:flex-row items-stretch md:items-center gap-2.5 mt-2 md:mt-0">
-            <a href="#" class="inline-flex items-center justify-center px-4.5 py-2.5 rounded-full font-semibold text-sm text-slate-600 bg-transparent transition-colors duration-300 hover:text-primary hover:bg-primary/5">
+            <a id="nav-login" href="./auth.html#login" class="inline-flex items-center justify-center px-4.5 py-2.5 rounded-full font-semibold text-sm text-slate-600 bg-transparent transition-colors duration-300 hover:text-primary hover:bg-primary/5">
               ورود
             </a>
-            <a href="#" class="inline-flex items-center justify-center px-4.5 py-2.5 rounded-full font-semibold text-sm text-white bg-linear-to-br from-primary to-indigo-500 shadow-[0_4px_14px_rgba(79,70,229,0.25)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_8px_20px_rgba(79,70,229,0.35)] hover:from-primary-dark hover:to-primary">
+            <a id="nav-signup" href="./auth.html#signup" class="inline-flex items-center justify-center px-4.5 py-2.5 rounded-full font-semibold text-sm text-white bg-linear-to-br from-primary to-indigo-500 shadow-[0_4px_14px_rgba(79,70,229,0.25)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_8px_20px_rgba(79,70,229,0.35)] hover:from-primary-dark hover:to-primary">
               ثبت‌نام رایگان
             </a>
           </div>
@@ -118,14 +121,17 @@
 
       <!-- ستون ۱: معرفی + شبکه‌های اجتماعی -->
       <div class="lg:col-span-4 space-y-5">
-        <a href="#" class="group inline-flex items-center gap-2.5 no-underline text-white font-bold text-[1.15rem] whitespace-nowrap">
-          <span class="grid place-items-center w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 to-indigo-400 text-white transition-transform duration-300 ease-out group-hover:-rotate-6 group-hover:scale-105">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M22 10 12 5 2 10l10 5 10-5Z" />
-              <path d="M6 12v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5" />
-            </svg>
+        <a href="#" aria-label="آکادمی کد" class="group inline-flex items-center gap-2.5 no-underline whitespace-nowrap">
+          <!-- نشان گرافیکی لوگو -->
+          <span class="shrink-0 w-10 h-10 rounded-[13px] shadow-[0_6px_16px_-4px_rgba(79,70,229,0.55)] ring-1 ring-white/10 transition-transform duration-300 ease-smooth group-hover:-rotate-6 group-hover:scale-105">
+            <img src="./assets/logo-mark.svg" alt="" class="w-full h-full rounded-[13px]" width="40" height="40" />
           </span>
-          <span>آکادمی <b class="text-indigo-400">کد</b></span>
+
+          <!-- وردمارک روشن برای پس‌زمینه تیره -->
+          <span class="flex flex-col leading-none">
+            <span class="text-[1.05rem] font-bold tracking-tight text-white">آکادمی <span class="bg-gradient-to-l from-indigo-300 to-indigo-400 bg-clip-text text-transparent">کد</span></span>
+            <span class="mt-1 text-[0.58rem] font-medium tracking-[0.18em] text-slate-500">LEARN&nbsp;·&nbsp;BUILD&nbsp;·&nbsp;SHIP</span>
+          </span>
         </a>
 
         <p class="text-sm leading-7 text-slate-400 max-w-sm">
