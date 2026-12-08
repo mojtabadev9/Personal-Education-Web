@@ -57,6 +57,10 @@
 
     /* --- عنوان‌ها --- */
     $$("[data-title]").forEach((n) => n.classList.toggle("hidden", n.dataset.title !== tab));
+    $$("[data-sep], [data-label]").forEach((n) => {
+      const key = n.dataset.sep || n.dataset.label;
+      n.classList.toggle("hidden", key !== tab);
+    });
     $$("[data-subtitle]").forEach((n) => n.classList.toggle("hidden", n.dataset.subtitle !== tab));
 
     /* --- پنل‌ها (فرم فعال از پایین بالا می‌آید) --- */
@@ -202,6 +206,22 @@
       if (termBox.checked) $("#su-terms-msg").classList.remove("is-visible");
     });
   }
+
+  /* ============================================================
+     دکمه‌های ورود اجتماعی (نمایشی — بک‌اند ندارد)
+     ============================================================ */
+  $$("[data-oauth]").forEach((btn) => {
+    const names = { google: "گوگل", telegram: "تلگرام" };
+    const provider = names[btn.dataset.oauth] || "این سرویس";
+    btn.addEventListener("click", () => {
+      const verb = currentTab === "signup" ? "ثبت‌نام" : "ورود";
+      const message =
+        verb + " با " + provider + " هنوز به بک‌اند وصل نشده است؛ فعلاً با ایمیل و رمز عبور " +
+        (currentTab === "signup" ? "ثبت‌نام کنید." : "وارد شوید.");
+      clearGlobalError();
+      showGlobalError(message);
+    });
+  });
 
   /* ============================================================
      ورود

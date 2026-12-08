@@ -212,21 +212,43 @@
         </div>
       </div>
 
-      <!-- جداکننده + ورود شبکه‌های اجتماعی -->
+      <!-- ===== ادامه با گوگل / تلگرام ===== -->
       <div class="mt-6">
-        <div class="flex items-center gap-3">
+        <!-- جداکنندهٔ روشن‌کننده: این گزینه‌ها جای‌گزین فرم ایمیل هستند -->
+        <div class="flex items-center gap-3" role="separator" aria-label="روش ورود جایگزین">
           <span class="h-px flex-1 bg-slate-200"></span>
-          <span class="text-xs text-slate-400">یا</span>
+          <span class="px-1 text-xs font-medium text-slate-500">
+            <span data-sep="signup">یا ثبت‌نام با ایمیل</span>
+            <span data-sep="login" class="hidden">یا ورود با ایمیل</span>
+          </span>
           <span class="h-px flex-1 bg-slate-200"></span>
         </div>
-        <div class="grid grid-cols-2 gap-3 mt-4">
-          <button type="button" class="inline-flex items-center justify-center gap-2 h-11 rounded-xl bg-white border border-slate-200 text-sm font-semibold text-slate-600 shadow-soft transition-all duration-300 hover:border-primary/40 hover:text-primary hover:-translate-y-0.5">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 1.8c1.6 0 3.1.5 4.3 1.4-.5 1.2-1.8 2-3.4 2s-2.9-.8-3.4-2A8.2 8.2 0 0 1 12 3.8Zm-7 8.2c0-.9.1-1.7.4-2.5 1.3.9 2.9 1.4 4.7 1.4h.5c-.4 1.6-1.6 3-3.2 3.6a8.3 8.3 0 0 1-2.4-2.5Zm3.6 3.7c2-.7 3.5-2.2 4.1-4.1h.6c1.8 0 3.4.5 4.7 1.4.3.8.4 1.6.4 2.5 0 .9-.1 1.7-.4 2.5-1.3.9-2.9 1.4-4.7 1.4H12c-1.3 0-2.5-.3-3.6-.9.1-1 .3-2 .6-2.8Zm6.5 5.2v-2.4c.9-.3 1.6-.8 2.2-1.3a8.2 8.2 0 0 1-2.2 3.7Z"/></svg>
-            گوگل
+
+        <!-- دکمه‌های ورود اجتماعی -->
+        <div class="space-y-2.5 mt-4">
+
+          <!-- گوگل: نشان چهاررنگ استاندارد G -->
+          <button type="button" data-oauth="google"
+            class="group relative w-full inline-flex items-center justify-center gap-3 h-12 rounded-xl bg-white border border-slate-300/80 text-sm font-semibold text-slate-700 shadow-soft transition-all duration-300 hover:border-slate-400 hover:bg-slate-50 hover:-translate-y-0.5 hover:shadow-lift focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/20">
+            <svg class="shrink-0" width="20" height="20" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+              <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5Z"/>
+              <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65Z"/>
+              <path fill="#FBBC05" d="M10.53 28.59A14.5 14.5 0 0 1 9.77 24c0-1.6.27-3.14.76-4.59l-7.97-6.19A23.94 23.94 0 0 0 0 24c0 3.88.93 7.54 2.56 10.78l7.97-6.19Z"/>
+              <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.46-9.9l-7.98 6.19C6.51 42.62 14.62 48 24 48Z"/>
+            </svg>
+            <span data-label="signup">ثبت‌نام با گوگل</span>
+            <span data-label="login" class="hidden">ورود با گوگل</span>
           </button>
-          <button type="button" class="inline-flex items-center justify-center gap-2 h-11 rounded-xl bg-white border border-slate-200 text-sm font-semibold text-slate-600 shadow-soft transition-all duration-300 hover:border-primary/40 hover:text-primary hover:-translate-y-0.5">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.6 2.9 11.9c-1.1.4-1.1 1.1-.2 1.4l4.8 1.5 1.8 5.5c.2.6.4.8.9.8.4 0 .6-.2.9-.5l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.9-1.1-1.9ZM9.4 14.6l8.4-5.3c.4-.3.8-.1.5.2l-7 6.3-.3 3-1.6-4.2Z"/></svg>
-            تلگرام
+
+          <!-- تلگرام: نشان رسمی تلگرام -->
+          <button type="button" data-oauth="telegram"
+            class="group relative w-full inline-flex items-center justify-center gap-3 h-12 rounded-xl bg-white border border-slate-300/80 text-sm font-semibold text-slate-700 shadow-soft transition-all duration-300 hover:border-[#229ED9]/60 hover:bg-[#229ED9]/5 hover:-translate-y-0.5 hover:shadow-lift focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#229ED9]/20">
+            <svg class="shrink-0" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <circle cx="12" cy="12" r="12" fill="#229ED9"/>
+              <path fill="#fff" d="M5.5 11.9 17.6 7.3c.57-.21 1.07.13.88 1.01l-1.94 9.14c-.14.65-.53.81-1.07.5l-2.95-2.18-1.42 1.37c-.16.16-.29.29-.6.29l.22-3.05 5.55-5.01c.24-.21-.05-.33-.37-.12l-6.86 4.32-2.96-.92c-.64-.2-.65-.64.14-.9Z"/>
+            </svg>
+            <span data-label="signup">ثبت‌نام با تلگرام</span>
+            <span data-label="login" class="hidden">ورود با تلگرام</span>
           </button>
         </div>
       </div>
